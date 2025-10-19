@@ -27,13 +27,30 @@ def get_sibling_screens(current: Geometry, screens: Iterable[Geometry]) -> Dict[
     }
 
 
-def get_sibling_screen(siblings: Dict[Ordinal, List[Geometry]],
-                       direction: Ordinal,
-                       no_wrap: bool) -> Optional[Geometry]:
-    if siblings[direction]:
-        return siblings[direction][0]
-    else:
-        if not no_wrap and siblings[direction.opposite]:
-            return siblings[direction.opposite][-1]
+def get_sibling_screen(siblings: Dict[Ordinal, List[Geometry]], direction:
+    Ordinal, no_wrap: bool) ->Optional[Geometry]:
+    """TODO: Implement this function"""
+    screens_in_direction = siblings.get(direction, [])
+    
+    if screens_in_direction:
+        return screens_in_direction[0]  # Return the nearest screen in that direction
+    
+    if no_wrap:
+        return None
+    
+    # Wrap around to the opposite direction
+    opposite_direction_map = {
+        Ordinal.NORTH: Ordinal.SOUTH,
+        Ordinal.SOUTH: Ordinal.NORTH,
+        Ordinal.EAST: Ordinal.WEST,
+        Ordinal.WEST: Ordinal.EAST
+    }
+    
+    opposite_direction = opposite_direction_map.get(direction)
+    if opposite_direction:
+        opposite_screens = siblings.get(opposite_direction, [])
+        if opposite_screens:
+            return opposite_screens[-1]  # Return the furthest screen in opposite direction
+    
     return None
 
