@@ -46,4 +46,5 @@ class Geometry:
         return "Geometry({0.x}, {0.y}, {0.w}, {0.h})".format(self)
 
     def __hash__(self):
-        return hash(tuple(self))
+        """TODO: Implement this function"""
+        return hash((self.x, self.y, self.w, self.h))
