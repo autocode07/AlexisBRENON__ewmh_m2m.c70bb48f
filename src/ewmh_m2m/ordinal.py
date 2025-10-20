@@ -23,12 +23,8 @@ class Ordinal(Enum):
         return self.name
 
     @property
+    @property
     def opposite(self):
-        if self is Ordinal.NORTH:
-            return Ordinal.SOUTH
-        if self is Ordinal.SOUTH:
-            return Ordinal.NORTH
-        if self is Ordinal.EAST:
-            return Ordinal.WEST
-        if self is Ordinal.WEST:
-            return Ordinal.EAST
+        """TODO: Implement this function"""
+        opposite_value = (self.value + 2) % 4
+        return Ordinal(opposite_value)
